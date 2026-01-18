@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .icon-card {
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #333;
+            overflow: hidden;
+        }
+
+        .icon-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Netflox - Netflix style N */
+        .netflox .logo {
+            width: 60px;
+            height: 70px;
+        }
+
+        .netflox .logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+        }
+
+        /* Disney Minus */
+        .disney-minus .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .disney-minus .disney-text {
+            font-size: 32px;
+            font-weight: 500;
+            color: #f9f9f9;
+            font-family: 'Georgia', serif;
+            letter-spacing: -1px;
+            font-style: italic;
+        }
+
+        .disney-minus .minus-circle {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #0063e5, #0483ee);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .disney-minus .minus {
+            font-size: 28px;
+            color: #f9f9f9;
+            font-weight: 300;
+            line-height: 1;
+            margin-top: -2px;
+        }
+
+        /* HBO Min */
+        .hbo-min .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .hbo-min .hbo-text {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .hbo-min .min-text {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #b4a7d6, #9c8dc4, #7b68b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        /* Cockatoo (Peacock style) */
+        .cockatoo .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cockatoo .feathers {
+            position: relative;
+            width: 70px;
+            height: 45px;
+        }
+
+        .cockatoo .feather {
+            position: absolute;
+            width: 12px;
+            height: 32px;
+            border-radius: 50% 50% 50% 50%;
+            bottom: 0;
+            left: 50%;
+            transform-origin: bottom center;
+        }
+
+        .cockatoo .feather:nth-child(1) {
+            background: linear-gradient(to top, #f5f5f5, #ffd700);
+            transform: translateX(-50%) rotate(-50deg);
+        }
+        .cockatoo .feather:nth-child(2) {
+            background: linear-gradient(to top, #f5f5f5, #ff6b35);
+            transform: translateX(-50%) rotate(-30deg);
+        }
+        .cockatoo .feather:nth-child(3) {
+            background: linear-gradient(to top, #f5f5f5, #e91e63);
+            transform: translateX(-50%) rotate(-10deg);
+        }
+        .cockatoo .feather:nth-child(4) {
+            background: linear-gradient(to top, #f5f5f5, #9c27b0);
+            transform: translateX(-50%) rotate(10deg);
+        }
+        .cockatoo .feather:nth-child(5) {
+            background: linear-gradient(to top, #f5f5f5, #2196f3);
+            transform: translateX(-50%) rotate(30deg);
+        }
+        .cockatoo .feather:nth-child(6) {
+            background: linear-gradient(to top, #f5f5f5, #4caf50);
+            transform: translateX(-50%) rotate(50deg);
+        }
+
+        .cockatoo .brand-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Prime Photo */
+        .prime-photo .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .prime-photo .prime-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .prime-photo .photo-text {
+            font-size: 22px;
+            color: #00a8e1;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-top: -5px;
+        }
+
+        .prime-photo .arrow-container {
+            width: 100%;
+            margin-top: 2px;
+        }
+
+        .prime-photo .arrow {
+            display: block;
+            width: 60px;
+            height: 8px;
+            position: relative;
+        }
+
+        .prime-photo .arrow::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 4px;
+            background: #ff9900;
+            border-radius: 2px;
+            top: 2px;
+        }
+
+        .prime-photo .arrow::after {
+            content: '';
+            position: absolute;
+            right: 10px;
+            top: 0;
+            border: 4px solid transparent;
+            border-left: 6px solid #ff9900;
+        }
+
+        /* Paramount Minus */
+        .paramount-minus .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .paramount-minus .mountain-container {
+            position: relative;
+            width: 80px;
+            height: 50px;
+        }
+
+        .paramount-minus .peak {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 45px solid #0068c8;
+        }
+
+        .paramount-minus .snow {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 16px solid #fff;
+        }
+
+        .paramount-minus .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .paramount-minus .star {
+            position: absolute;
+            color: #fff;
+            font-size: 6px;
+        }
+
+        .paramount-minus .star:nth-child(1) { top: 5px; left: 10px; }
+        .paramount-minus .star:nth-child(2) { top: 0px; left: 25px; }
+        .paramount-minus .star:nth-child(3) { top: 5px; left: 40px; }
+        .paramount-minus .star:nth-child(4) { top: 12px; left: 50px; }
+        .paramount-minus .star:nth-child(5) { top: 5px; left: 60px; }
+
+        .paramount-minus .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .paramount-minus .brand-text {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0068c8;
+            letter-spacing: 3px;
+        }
+
+        .paramount-minus .minus-symbol {
+            font-size: 18px;
+            color: #0068c8;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Netflox -->
+        <a href="https://qwerty-ally.github.io/Netflox/" class="icon-card netflox">
+            <div class="logo">
+                <svg viewBox="0 0 50 70" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="nGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#e50914"/>
+                            <stop offset="40%" style="stop-color:#8b0000"/>
+                            <stop offset="100%" style="stop-color:#e50914"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Left vertical bar -->
+                    <rect x="0" y="0" width="12" height="70" fill="#e50914"/>
+                    <!-- Right vertical bar -->
+                    <rect x="38" y="0" width="12" height="70" fill="#e50914"/>
+                    <!-- Diagonal ribbon with shadow effect -->
+                    <polygon points="0,0 12,0 50,70 38,70" fill="url(#nGradient)"/>
+                </svg>
+            </div>
+        </a>
+
+        <!-- Disney Minus -->
+        <a href="https://qwerty-ally.github.io/Disney-Minus/" class="icon-card disney-minus">
+            <div class="logo">
+                <span class="disney-text">Disney</span>
+                <div class="minus-circle">
+                    <span class="minus">−</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- HBO Min -->
+        <a href="https://qwerty-ally.github.io/HBO-Min/" class="icon-card hbo-min">
+            <div class="logo">
+                <span class="hbo-text">HBO</span>
+                <span class="min-text">min</span>
+            </div>
+        </a>
+
+        <!-- Cockatoo -->
+        <a href="https://qwerty-ally.github.io/Cockatoo/" class="icon-card cockatoo">
+            <div class="logo">
+                <div class="feathers">
+                    <div class="feather"></div>
+                    <div class="feather"></div>
+                    <div class="feather"></div>
+                    <div class="feather"></div>
+                    <div class="feather"></div>
+                    <div class="feather"></div>
+                </div>
+                <span class="brand-text">Cockatoo</span>
+            </div>
+        </a>
+
+        <!-- Prime Photo -->
+        <a href="https://qwerty-ally.github.io/Prime-Photo/" class="icon-card prime-photo">
+            <div class="logo">
+                <span class="prime-text">prime</span>
+                <span class="photo-text">photo</span>
+                <div class="arrow-container">
+                    <span class="arrow"></span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Paramount Minus -->
+        <a href="https://qwerty-ally.github.io/Paramount-Minus/" class="icon-card paramount-minus">
+            <div class="logo">
+                <div class="mountain-container">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="peak"></div>
+                    <div class="snow"></div>
+                </div>
+                <div class="brand-row">
+                    <span class="brand-text">PARAMOUNT</span>
+                    <span class="minus-symbol">−</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</body>
+</html>
